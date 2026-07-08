@@ -1,0 +1,451 @@
+/* ════════════════════════════════
+   AI PAGE
+════════════════════════════════ */
+
+/* ── HERO ── */
+.ai-page {
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+.ai-page__hero {
+  background: var(--brown);
+  padding: 4rem 4rem 3rem;
+  color: var(--cream);
+}
+
+.ai-page__hero-inner {
+  max-width: 720px;
+}
+
+.ai-page__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.ai-page__desc {
+  font-size: 15px;
+  color: var(--cream-dark);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* ── TABS ── */
+.ai-page__tabs {
+  background: var(--white);
+  border-bottom: 1px solid var(--cream-dark);
+  padding: 0 4rem;
+  display: flex;
+  gap: 2rem;
+}
+
+.ai-page__tab-btn {
+  background: none;
+  border: none;
+  padding: 1rem 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+}
+
+.ai-page__tab-btn.active {
+  color: var(--terracotta);
+  border-bottom-color: var(--terracotta);
+}
+
+/* ── CONTENT ── */
+.ai-page__content {
+  padding: 2.5rem 4rem;
+  max-width: 1100px;
+}
+
+/* ── GENERATE TAB ── */
+.ai-page__generate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ── FORM ── */
+.ai-page__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.ai-page__input-row {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 8px;
+}
+
+.ai-page__input {
+  flex: 1;
+  padding: 13px 18px;
+  border-radius: 50px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--white);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.ai-page__input:focus {
+  border-color: var(--brown-soft);
+}
+
+/* ── SUGGESTIONS ── */
+.ai-page__suggestions {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-page__suggestion-chip {
+  background: var(--cream-dark);
+  border: none;
+  border-radius: 50px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--brown-mid);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s;
+}
+
+.ai-page__suggestion-chip:hover {
+  background: var(--cream);
+}
+
+/* ── FILTER SECTION ── */
+.ai-page__filter-section {
+  margin-top: 1.5rem;
+}
+
+.ai-page__filter-section + .ai-page__filter-section {
+  margin-top: 1.25rem;
+}
+
+.ai-page__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+
+.ai-page__chip {
+  padding: 7px 14px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--white);
+  color: var(--text-muted);
+  font-weight: 400;
+  transition: all 0.2s;
+}
+
+.ai-page__chip.diet.active {
+  border-color: var(--sage);
+  background: var(--sage-light);
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.ai-page__chip.time.active {
+  border-color: var(--gold);
+  background: var(--gold-light);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── LOADING ── */
+.ai-page__loading {
+  background: var(--brown);
+  border-radius: var(--radius);
+  padding: 2rem;
+  color: var(--cream);
+  text-align: center;
+}
+
+.ai-page__loading-icon {
+  font-size: 40px;
+  margin-bottom: 1rem;
+  animation: floatBob 1.5s ease-in-out infinite;
+}
+
+.ai-page__loading-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-page__loading-hint {
+  font-size: 13px;
+  color: var(--cream-dark);
+}
+
+/* ── RESULT CARD ── */
+.ai-page__result {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--cream-dark);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeUp 0.4s ease;
+}
+
+.ai-page__result-header {
+  background: var(--brown);
+  padding: 1.25rem 1.5rem;
+}
+
+.ai-page__result-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ai-page__result-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.ai-page__result-desc {
+  font-size: 13px;
+  color: var(--cream-dark);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.ai-page__result-meta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.ai-page__result-meta span {
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.ai-page__result-body {
+  padding: 1.25rem 1.5rem;
+}
+
+/* ── MACROS ── */
+.ai-page__macros {
+  margin-bottom: 1rem;
+}
+
+.ai-page__macros-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 0.5rem;
+}
+
+.ai-page__macros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ai-page__macro-card {
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.ai-page__macro-emoji {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.ai-page__macro-value {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ai-page__macro-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── INGREDIENTS / STEPS ── */
+.ai-page__section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 0.5rem;
+}
+
+.ai-page__ingredients {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+
+.ai-page__ingredients li,
+.ai-page__steps li {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.ai-page__steps {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-page__steps li {
+  line-height: 1.6;
+}
+
+/* ── ACTION BUTTONS ── */
+.ai-page__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ── EMPTY STATE ── */
+.ai-page__empty {
+  background: var(--cream-dark);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.ai-page__empty-icon {
+  font-size: 48px;
+  margin-bottom: 1rem;
+}
+
+.ai-page__empty-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ai-page__empty-hint {
+  font-size: 13px;
+  margin-top: 0.5rem;
+}
+
+/* ── HISTORY TAB ── */
+.ai-page__history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.ai-page__history-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--brown);
+}
+
+.ai-page__history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.ai-page__history-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--cream-dark);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.ai-page__history-card:hover {
+  transform: translateY(-2px);
+}
+
+.ai-page__history-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.ai-page__history-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.ai-page__history-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.ai-page__history-meta {
+  display: flex;
+  gap: 8px;
+}
+
+.ai-page__history-query {
+  font-size: 11px;
+  color: var(--sage);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.ai-page__history-empty {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-muted);
+}
+
+.ai-page__history-empty-icon {
+  font-size: 48px;
+  margin-bottom: 1rem;
+}
+/* Додай цей клас в кінець AIPage.css */
+.ai-page__step-tip {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #2D6B32;
+  background: #D6EAD833;
+  border-radius: 8px;
+  padding: 6px 10px;
+  border-left: 3px solid #7A9E7E;
+}

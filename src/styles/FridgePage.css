@@ -1,0 +1,476 @@
+/* ════════════════════════════════
+   FRIDGE PAGE
+════════════════════════════════ */
+
+.fridge-page {
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+/* ── HERO ── */
+.fridge-hero {
+  background: var(--brown);
+  padding: 4rem 4rem 3rem;
+  color: var(--cream);
+}
+
+.fridge-hero__tag {
+  display: inline-block;
+  background: rgba(122,158,126,0.25);
+  color: var(--sage);
+  border: 1px solid rgba(122,158,126,0.4);
+  border-radius: 50px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.fridge-hero__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.fridge-hero__desc {
+  font-size: 15px;
+  color: var(--cream-dark);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+/* ── ADD BAR ── */
+.fridge-add-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--cream-dark);
+  padding: 1.25rem 4rem;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.fridge-add-bar__input {
+  flex: 1;
+  min-width: 200px;
+  padding: 11px 18px;
+  border-radius: 50px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.fridge-add-bar__input:focus {
+  border-color: var(--brown-soft);
+}
+
+.fridge-category-select {
+  padding: 11px 16px;
+  border-radius: 50px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ── SUGGESTIONS ── */
+.fridge-suggestions {
+  padding: 0.75rem 4rem;
+  background: var(--cream);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.fridge-suggestion-chip {
+  background: var(--white);
+  border: 1px solid var(--cream-dark);
+  border-radius: 50px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--brown-mid);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+
+.fridge-suggestion-chip:hover {
+  background: var(--cream-dark);
+  border-color: var(--brown-soft);
+}
+
+/* ── MAIN LAYOUT ── */
+.fridge-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  padding: 2rem 4rem;
+  align-items: start;
+}
+
+/* ── CATEGORY SECTION ── */
+.fridge-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fridge-category {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--cream-dark);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.fridge-category__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-dark);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.fridge-category__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--brown);
+}
+
+.fridge-category__count {
+  background: var(--terracotta);
+  color: #fff;
+  border-radius: 50px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fridge-category__toggle {
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.fridge-category__toggle.open {
+  transform: rotate(180deg);
+}
+
+.fridge-items {
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fridge-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cream);
+  border: 1px solid var(--cream-dark);
+  border-radius: 50px;
+  padding: 6px 10px 6px 14px;
+  font-size: 13px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  animation: fadeUp 0.3s ease both;
+}
+
+.fridge-item:hover {
+  border-color: var(--brown-soft);
+}
+
+.fridge-item__name {
+  font-weight: 500;
+}
+
+.fridge-item__remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 50%;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+}
+
+.fridge-item__remove:hover {
+  background: var(--terra-light);
+  color: var(--terracotta);
+}
+
+.fridge-empty-cat {
+  padding: 1rem 1.25rem;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── SIDEBAR ── */
+.fridge-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 100px;
+}
+
+/* Статистика */
+.fridge-stats {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--cream-dark);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.fridge-stats__title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--brown);
+  margin-bottom: 1rem;
+}
+
+.fridge-stats__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.fridge-stat-card {
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.fridge-stat-card__num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--brown);
+}
+
+.fridge-stat-card__label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* AI блок */
+.fridge-ai-box {
+  background: var(--brown);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  color: var(--cream);
+}
+
+.fridge-ai-box__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.fridge-ai-box__desc {
+  font-size: 13px;
+  color: var(--cream-dark);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.fridge-ai-box__ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1rem;
+  min-height: 28px;
+}
+
+.fridge-ai-chip {
+  background: rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--cream);
+}
+
+.fridge-ai-result {
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-top: 1rem;
+  animation: fadeUp 0.4s ease;
+}
+
+.fridge-ai-result__name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.fridge-ai-result__desc {
+  font-size: 12px;
+  color: var(--cream-dark);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.fridge-ai-result__meta {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.fridge-ai-result__ingredients {
+  font-size: 12px;
+  color: var(--cream-dark);
+  line-height: 1.8;
+}
+
+.fridge-ai-result__steps {
+  margin-top: 0.5rem;
+  font-size: 12px;
+  color: var(--cream-dark);
+  line-height: 1.8;
+  padding-left: 1rem;
+}
+
+/* Кнопка очистити */
+.fridge-clear-btn {
+  background: none;
+  border: 1px solid var(--cream-dark);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.fridge-clear-btn:hover {
+  background: var(--terra-light);
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+/* ── EMPTY STATE ── */
+.fridge-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+
+.fridge-empty__icon {
+  font-size: 64px;
+  margin-bottom: 1rem;
+}
+
+.fridge-empty__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--brown);
+  margin-bottom: 0.5rem;
+}
+
+/* ── LOADING ── */
+.fridge-ai-loading {
+  text-align: center;
+  padding: 1rem;
+  color: var(--cream-dark);
+  font-size: 13px;
+}
+
+/* ── КІЛЬКІСТЬ ── */
+.fridge-amount-input {
+  width: 90px;
+  padding: 11px 14px;
+  border-radius: 50px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.fridge-amount-input:focus {
+  border-color: var(--brown-soft);
+}
+
+/* Бейдж кількості на картці */
+.fridge-item__amount {
+  font-size: 11px;
+  color: var(--white);
+  background: var(--brown-soft);
+  border-radius: 50px;
+  padding: 2px 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── ТИП СТРАВИ ── */
+.fridge-dish-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.fridge-dish-chip {
+  padding: 5px 11px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: var(--cream-dark);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.fridge-dish-chip:hover {
+  background: rgba(255,255,255,0.15);
+  color: var(--cream);
+}
+
+.fridge-dish-chip.selected {
+  background: var(--gold);
+  color: var(--brown);
+  border-color: var(--gold);
+  font-weight: 700;
+}

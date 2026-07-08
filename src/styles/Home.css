@@ -1,0 +1,50 @@
+/* ════════════════════════════════
+   HOME PAGE — AI RESULT + MACROS
+════════════════════════════════ */
+
+/* Час і калорії в AI результаті на головній */
+.home-ai-meta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Блок БЖУ на головній */
+.home-macros {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.home-macro-badge {
+  border-radius: 50px;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-macro-badge--protein {
+  background: #7A9E7E22;
+  border: 1px solid #7A9E7E44;
+  color: #7A9E7E;
+}
+
+.home-macro-badge--fat {
+  background: #D4A01722;
+  border: 1px solid #D4A01744;
+  color: #D4A017;
+}
+
+.home-macro-badge--carbs {
+  background: #C45C3822;
+  border: 1px solid #C45C3844;
+  color: #C45C38;
+}
+
+.home-macro-badge--fiber {
+  background: #88888822;
+  border: 1px solid #88888844;
+  color: #888;
+}
