@@ -21,8 +21,7 @@ router = APIRouter()
 
 class PromptRequest(BaseModel):
     prompt: str
-    category: str | None = None   # NEW: категорія, обрана користувачем ("Салат", "Суп", ...)
-
+    category: str | None = None   
 
 
 _RECENT_HISTORY_SIZE = 8
@@ -245,8 +244,7 @@ def find_real_recipe(items: list[dict], category: str | None):
         if not matches_category(details, category_key):
             continue
 
-        # Реальний overlap: скільки з наших англ. якорів фактично є в
-        # інгредієнтах цього рецепта (а не просто "потрапив у filter").
+
         meal_ingredients_text = " ".join(extract_ingredients_and_measures(details)).lower()
         overlap = sum(1 for en in anchors_en if en.replace("_", " ") in meal_ingredients_text
                       or en.split("_")[0] in meal_ingredients_text)
@@ -263,7 +261,6 @@ def find_real_recipe(items: list[dict], category: str | None):
         return None, None
 
     details, cand = best_meal_details
-    # визначаємо, який саме якір дав цей рецепт (для запам'ятовування різноманітності)
     anchor_used = next((en for _, en in anchors if en in cand["summary"]["strMeal"].lower()
                          or True), anchors[0][1])
     return details, anchors[0][1] if anchors else None
@@ -412,7 +409,7 @@ def compute_chosen_ignored(available_items: list[dict], final_ingredients: list[
     chosen, ignored = [], []
     for item in available_items:
         name_lower = item["name"].strip().lower()
-        # порівнюємо за першим значущим "коренем" слова, щоб ловити відмінки
+        
         root = name_lower[:5] if len(name_lower) > 5 else name_lower
         if name_lower in ingredients_blob or root in ingredients_blob:
             chosen.append(item["name"])
