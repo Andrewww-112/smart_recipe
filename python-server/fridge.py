@@ -24,10 +24,7 @@ class PromptRequest(BaseModel):
     category: str | None = None   # NEW: категорія, обрана користувачем ("Салат", "Суп", ...)
 
 
-# ---------------------------------------------------------------------------
-# Пам'ять останніх обраних страв (щоб не повторюватись). In-memory, на процес.
-# Ключуємо за категорією, щоб історія однієї категорії не "з'їдала" іншу.
-# ---------------------------------------------------------------------------
+
 _RECENT_HISTORY_SIZE = 8
 _recent_meal_ids: dict[str, deque] = {}
 _recent_anchor_ingredients: deque = deque(maxlen=_RECENT_HISTORY_SIZE)
@@ -39,11 +36,7 @@ def _recent_ids_for(category_key: str) -> deque:
     return _recent_meal_ids[category_key]
 
 
-# ---------------------------------------------------------------------------
-# Категорії користувача -> категорії/ключові слова TheMealDB.
-# УВАГА: у TheMealDB НЕМАЄ рідної категорії "Salad" — тому для салатів і супів
-# покладаємось на ключові слова в назві/інструкціях додатково до категорій.
-# ---------------------------------------------------------------------------
+
 CATEGORY_MEALDB_MAP: dict[str, dict | None] = {
     "будь-яка страва": None,  # без обмежень
     "суп": {
@@ -95,9 +88,7 @@ def matches_category(meal: dict, category_key: str) -> bool:
     return any(kw in haystack for kw in conf["keywords"])
 
 
-# ---------------------------------------------------------------------------
-# Розбір продуктів з холодильника (назва + кількість)
-# ---------------------------------------------------------------------------
+
 
 UNIT_PATTERN = r"(?:кг|г|мл|л|шт\.?|штук|пучок|пучків|зубчик[иів]*|скибк[аи]*)"
 
@@ -205,16 +196,10 @@ def extract_ingredients_and_measures(meal: dict) -> list[str]:
     return result
 
 
-# ---------------------------------------------------------------------------
-# НОВЕ: реальний пошук по КІЛЬКОХ якорях одразу + врахування категорії.
-# Замість "перший знайдений рецепт по першому якорю" -> збираємо кандидатів
-# з декількох продуктів, рахуємо скільки продуктів холодильника реально
-# входить у кожен рецепт, і обираємо найкращий збіг, що ще й підходить
-# під категорію.
-# ---------------------------------------------------------------------------
 
-MAX_ANCHORS_TO_QUERY   = 8   # скільки різних продуктів пробуємо як якорі пошуку
-MAX_CANDIDATES_TO_CHECK = 20  # скільки кандидатів деталізуємо (lookup) максимум
+
+MAX_ANCHORS_TO_QUERY   = 8   
+MAX_CANDIDATES_TO_CHECK = 20  
 
 
 def find_real_recipe(items: list[dict], category: str | None):
@@ -225,9 +210,8 @@ def find_real_recipe(items: list[dict], category: str | None):
 
     anchors_en = {en for _, en in anchors}
 
-    # 1. Збираємо кандидатів з кількох якорів одночасно, рахуючи скільки
-    #    різних якорів "потрапили" в кожен рецепт (proxy для overlap).
-    candidate_hits: dict[str, dict] = {}  # meal_id -> {"summary":..., "hit_count": n}
+
+    candidate_hits: dict[str, dict] = {}  
     for _, en_name in anchors[:MAX_ANCHORS_TO_QUERY]:
         meals = search_recipes_by_ingredient(en_name)
         for m in meals:
@@ -239,8 +223,7 @@ def find_real_recipe(items: list[dict], category: str | None):
     if not candidate_hits:
         return None, None
 
-    # 2. Сортуємо кандидатів: спочатку ті, що збігаються з найбільшою
-    #    кількістю якорів (тобто потенційно використовують більше продуктів).
+
     ordered = sorted(candidate_hits.values(), key=lambda c: c["hit_count"], reverse=True)
 
     recent_ids = _recent_ids_for(category_key)
@@ -286,9 +269,7 @@ def find_real_recipe(items: list[dict], category: str | None):
     return details, anchors[0][1] if anchors else None
 
 
-# ---------------------------------------------------------------------------
-# Ollama викликається ЛИШЕ для перекладу й адаптації реального рецепта.
-# ---------------------------------------------------------------------------
+
 
 def build_adapt_prompt(meal: dict, ingredients_en: list[str], available_table: str, category: str | None) -> str:
     instructions_en = meal.get("strInstructions", "").strip()
@@ -424,12 +405,7 @@ def detect_language(text: str) -> str:
     return "українською мовою" if count > 0 else "in English"
 
 
-# ---------------------------------------------------------------------------
-# НОВЕ: детермінований розрахунок chosen/ignored продуктів на основі
-# ФАКТИЧНОГО фінального списку ingredients (а не того, що "сказала" модель).
-# Порівнюємо українською -> це працює однаково і для реального рецепта TheMealDB
-# (вже перекладеного), і для fallback-генерації.
-# ---------------------------------------------------------------------------
+
 
 def compute_chosen_ignored(available_items: list[dict], final_ingredients: list[str]) -> tuple[list, list]:
     ingredients_blob = " | ".join(i.lower() for i in final_ingredients)
@@ -477,7 +453,7 @@ async def fridge_recipe(request: PromptRequest):
         recipe["ingredients"] = normalize_ingredients(recipe.get("ingredients", []))
         recipe["steps"]       = normalize_steps(recipe.get("steps", []))
 
-        # ЗАВЖДИ рахуємо chosen/ignored кодом, а не довіряємо LLM
+
         chosen, ignored = compute_chosen_ignored(available_items, recipe["ingredients"])
         recipe["chosen_products"]  = chosen
         recipe["ignored_products"] = ignored

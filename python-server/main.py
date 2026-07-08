@@ -18,7 +18,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ── Підключаємо роутери ───────────────────────────────────────────────────────
+
 app.include_router(generate_router)
 app.include_router(fridge_router)
 
